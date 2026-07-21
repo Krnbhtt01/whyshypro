@@ -1,0 +1,199 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ============================= */
+/* 3D CARD EFFECT */
+/* ============================= */
+
+.perspective-wrapper {
+  perspective: 1200px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.card-3d:hover {
+  transform: rotateX(12deg) translateY(-20px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================= */
+/* HOLOGRAPHIC CARD */
+/* ============================= */
+
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    0deg,
+    transparent,
+    transparent 30%,
+    rgba(255, 105, 180, 0.25)
+  );
+  transform: rotate(-45deg);
+  opacity: 0;
+  transition: all 0.7s ease;
+}
+
+.holo-card:hover::before {
+  opacity: 1;
+  transform: rotate(-45deg) translateY(100%);
+}
+
+.holo-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================= */
+/* FOOTER SOCIAL BRAND EFFECT */
+/* ============================= */
+
+.footer-social a {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.footer-social a::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: 0.4s ease;
+  z-index: 2;
+}
+
+.footer-social a:hover::before {
+  top: 0;
+}
+
+.footer-social a:hover .social-icon {
+  color: white !important;
+  transform: rotateY(360deg);
+}
+
+.footer-social a.facebook::before { background: #1877f2; }
+.footer-social a.twitter::before { background: #000000; }
+.footer-social a.instagram::before { background: #e1306c; }
+.footer-social a.linkedin::before { background: #0077b5; }
+.footer-social a.email::before { background: #ea4335; }
+
+/* ============================= */
+/* PERFECT FULL COVER RADIAL */
+/* ============================= */
+
+.card-color-overlay {
+  position: absolute;
+  top: 60px;
+  left: 60px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 1s cubic-bezier(.22,1,.36,1);
+  z-index: 1;
+}
+
+/* MASSIVE scale so it always covers */
+.group:hover .card-color-overlay {
+  transform: translate(-50%, -50%) scale(80);
+}
+/* Smooth radial grow */
+.group:hover .card-color-overlay {
+  transform: translate(-50%, -50%) scale(45);
+}
+
+/* Text turns white */
+.group:hover h4,
+.group:hover p,
+.group:hover li {
+  color: #ffffff !important;
+}
+
+.group:hover li div {
+  background: #ffffff !important;
+}
+
+/* ============================= */
+/* ICON CIRCLE ANIMATION */
+/* ============================= */
+
+.circle-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: 0.4s ease;
+  z-index: 10;
+}
+
+.circle-icon {
+  position: relative;
+  z-index: 20;
+  transition: color 0.4s ease;
+}
+
+.circle-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+  z-index: 5;
+}
+
+/* Expand icon circle */
+.group:hover .circle-overlay {
+  transform: scale(1.8);
+}
+
+.group:hover .circle-icon {
+  color: #ffffff !important;
+}
+
+/* Custom Animated Loader */
+.custom-loader {
+  width: 60px;
+  aspect-ratio: 1;
+  display: grid;
+  --c: #ec4899 25%, #f472b6 0 50%, #be185d 0 75%, #ec4899 0;
+}
+
+.custom-loader::before,
+.custom-loader::after {
+  content: "";
+  background:
+    linear-gradient(90deg, var(--c)),
+    linear-gradient(-90deg, var(--c));
+  background-size: 400% 52%;
+  background-repeat: no-repeat;
+  animation: l13 2s infinite linear;
+}
+
+@keyframes l13 {
+  0%       { background-position: 100% 0, 0 100%; }
+  25%      { background-position: 66% 0, 33% 100%; }
+  50%      { background-position: 33% 0, 66% 100%; }
+  75%      { background-position: 0 0, 100% 100%; }
+  100%     { background-position: 100% 0, 0 100%; }
+}
